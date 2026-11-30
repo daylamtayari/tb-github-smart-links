@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>GitHub Smart Links — Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1>GitHub Smart Links</h1>
+    <p class="lead">
+      Paste a GitHub link while composing an HTML message and get an offer to turn it into
+      <a href="#" class="sample">example-org/widgets#482: Fix login redirect loop</a>.
+    </p>
+
+    <section>
+      <h2>Behaviour</h2>
+      <fieldset class="modes">
+        <label><input type="radio" name="mode" value="ask"> Offer to convert (inline chip — <kbd>Tab</kbd> converts, <kbd>Esc</kbd> dismisses)</label>
+        <label><input type="radio" name="mode" value="auto"> Convert automatically (<kbd>Ctrl</kbd>+<kbd>Z</kbd> restores the URL)</label>
+        <label><input type="radio" name="mode" value="off"> Off</label>
+      </fieldset>
+    </section>
+
+    <section>
+      <h2>Link types &amp; text</h2>
+      <table class="types">
+        <thead><tr><th>Convert</th><th>Type</th><th>Link text</th></tr></thead>
+        <tbody id="types"></tbody>
+      </table>
+      <p class="help">
+        Placeholders: <code>{repo}</code> (owner/name) <code>{number}</code> <code>{title}</code>
+        <code>{state}</code> (open, closed, merged, draft…) <code>{shortSha}</code> <code>{sha}</code>
+        <code>{tag}</code> <code>{type}</code>. For repositories, <code>{title}</code> is the description.
+      </p>
+    </section>
+
+    <section>
+      <h2>Sites &amp; tokens</h2>
+      <p class="help">
+        Your tokens are only sent to the API of the matching site, and only over HTTPS. Use a
+        <b>fine-grained personal access token</b> with an expiry date and <b>read-only</b> repository
+        permissions: Metadata, Issues, Pull requests, Contents (for commits and releases) and Discussions.
+        Create one at <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens</b>.
+        Classic tokens also work, but they need the broad <code>repo</code> scope for private repositories.
+      </p>
+      <p class="help">
+        A fine-grained token covers one owner (you, or one organisation). Add a token per owner and
+        label it with that owner. Tokens without a label are tried for every repository on the site.
+      </p>
+      <div id="sites"></div>
+      <div class="row">
+        <button type="button" id="addGhe">+ Enterprise Cloud site (ghe.com)</button>
+        <button type="button" id="addServer">+ Enterprise Server site</button>
+      </div>
+    </section>
+
+    <div class="savebar">
+      <button type="button" id="save" class="primary">Save</button>
+      <span id="status" role="status"></span>
+    </div>
+
+    <p class="help footnote">
+      Tokens are stored in your Thunderbird profile (unencrypted local extension storage), like other add-on settings.
+    </p>
+  </main>
+
+  <template id="siteTemplate">
+    <div class="site">
+      <div class="site-head">
+        <select class="type">
+          <option value="github">github.com</option>
+          <option value="ghe">Enterprise Cloud (ghe.com)</option>
+          <option value="server">Enterprise Server</option>
+        </select>
+        <label class="inline"><input type="checkbox" class="enabled"> Enabled</label>
+        <button type="button" class="remove link">Remove</button>
+      </div>
+      <div class="grid">
+        <label class="ghe-only">Host</label>
+        <div class="ghe-only"><input class="host" type="text" placeholder="example.ghe.com" spellcheck="false"></div>
+        <label class="server-only">Base URL</label>
+        <div class="server-only">
+          <input class="baseUrl" type="url" placeholder="https://github.example.com" spellcheck="false">
+          <div class="help">HTTPS only, without a path. The API is used at <code>/api/v3</code> and <code>/api/graphql</code>.</div>
+        </div>
+        <label>Tokens</label>
+        <div>
+          <div class="tokens"></div>
+          <div class="row">
+            <button type="button" class="addToken">+ Add token</button>
+            <button type="button" class="test">Test tokens</button>
+          </div>
+        </div>
+        <label>Public repos</label>
+        <div>
+          <label class="inline"><input type="checkbox" class="anonymous"> Look up public repositories without a token</label>
+          <div class="help">Off by default. Used only after your tokens can't see the repository. Discussions always need a token.</div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <template id="tokenTemplate">
+    <div class="token-item">
+      <input class="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+      <input class="owners" type="text" spellcheck="false" placeholder="Owners (optional), e.g. example-org">
+      <button type="button" class="reveal link">Show</button>
+      <button type="button" class="removeToken link">Remove</button>
+      <span class="result"></span>
+    </div>
+  </template>
+
+  <script src="../lib/urls.js"></script>
+  <script src="../lib/settings.js"></script>
+  <script src="../lib/github.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
