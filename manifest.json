@@ -1,33 +1,48 @@
 {
-  "manifest_version": 3,
-  "name": "GitHub Smart Links",
-  "version": "1.0.0",
-  "description": "Turn pasted GitHub issue, pull request, discussion, commit, release and repository links into readable titles while composing.",
-  "author": "Daylam Tayari",
-  "browser_specific_settings": {
-    "gecko": {
-      "id": "github-smart-links@dtayari",
-      "strict_min_version": "128.0",
-      "data_collection_permissions": { "required": ["authenticationInfo"] }
+    "manifest_version": 3,
+    "name": "GitHub Smart Links",
+    "version": "1.0.2",
+    "description": "Turn pasted GitHub issue, pull request, discussion, commit, release and repository links into readable titles while composing.",
+    "author": "Daylam Tayari",
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "github-smart-links@dtayari",
+            "strict_min_version": "128.0",
+            "data_collection_permissions": {
+                "required": [
+                    "authenticationInfo"
+                ]
+            }
+        }
+    },
+    "icons": {
+        "16": "icons/icon.svg",
+        "32": "icons/icon.svg",
+        "64": "icons/icon.svg"
+    },
+    "permissions": [
+        "compose",
+        "scripting",
+        "storage"
+    ],
+    "optional_host_permissions": [
+        "https://*/*"
+    ],
+    "background": {
+        "scripts": [
+            "lib/urls.js",
+            "lib/settings.js",
+            "lib/github.js",
+            "background.js"
+        ]
+    },
+    "options_ui": {
+        "page": "options/options.html",
+        "open_in_tab": true
+    },
+    "compose_action": {
+        "default_title": "Convert GitHub links in your message (quoted text is skipped)",
+        "default_label": "Smart links",
+        "default_icon": "icons/icon.svg"
     }
-  },
-  "icons": {
-    "16": "icons/icon.svg",
-    "32": "icons/icon.svg",
-    "64": "icons/icon.svg"
-  },
-  "permissions": ["compose", "scripting", "storage"],
-  "optional_host_permissions": ["https://*/*"],
-  "background": {
-    "scripts": ["lib/urls.js", "lib/settings.js", "lib/github.js", "background.js"]
-  },
-  "options_ui": {
-    "page": "options/options.html",
-    "open_in_tab": true
-  },
-  "compose_action": {
-    "default_title": "Convert GitHub links in your message (quoted text is skipped)",
-    "default_label": "Smart links",
-    "default_icon": "icons/icon.svg"
-  }
 }
