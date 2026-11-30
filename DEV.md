@@ -26,9 +26,7 @@ npm run build   # package dist/tb-github-smart-links-<version>.xpi
   terms. Lint only fails on errors.
 - **Pinned build tool:** `web-ext` is pinned to an exact version in
   `package-lock.json`, so a build never fetches a newer release. Dependabot
-  proposes updates.
-- **`npm audit`:** it flags `node-forge`, which web-ext only uses for driving
-  Android devices. Lint and build never run that code.
+  proposes updates, including for web-ext's own dependencies.
 - **Packaged files:** `web-ext build` includes everything except dotfiles and
   the `--ignore-files` list in `package.json` (tests, npm files, `DEV.md`,
   `dist/`, `node_modules/`). Add new dev-only files there.
